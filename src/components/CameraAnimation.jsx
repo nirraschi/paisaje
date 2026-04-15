@@ -6,10 +6,9 @@ export function CameraAnimation() {
     const { camera } = useThree();
     const progress = useRef(0);
 
-    const start = new THREE.Vector3(0, 1, 2);
-    const end = new THREE.Vector3(0, 2, 6);
+    const start = new THREE.Vector3(0, 1, 100);
+    const end = new THREE.Vector3(-4, 5, 60);
     const target = new THREE.Vector3(0, 1, 0);
-
     const easeInOutCubic = (t) =>
         t < 0.5
             ? 4 * t * t * t

@@ -3,37 +3,30 @@ import { Canvas } from '@react-three/fiber'
 import { OrbitControls, useGLTF, Environment } from '@react-three/drei'
 import { CameraAnimation } from './CameraAnimation'
 import Astronaut from "./Astronaut";
+import Obj from "./Obj";
+import Rocket from "./Rocket";
 
 const Scene1 = () => {
 
-    function Model({ path, name, position = [0, 0, 0], scale = 1 }) {
-        const { scene } = useGLTF(path);
-        console.log(`Modelo cargado: ${name}`, scene);
-        return (
-            <primitive
-                object={scene}
-                position={position}
-                scale={scale}
-            />
-        );
-    }
-    useGLTF.preload('/obj/island.glb')
+    
+    useGLTF.preload('/obj/moon.glb')
 
 
     return (
         <div className='w-screen h-screen bg-black'>
-            <Canvas >
+            <Canvas camera={{ position: [0, 10, 20], fov: 20 }}>
                 <CameraAnimation />
+
+
                 <ambientLight />
                 <pointLight position={[10, 10, 5]} />
 
-                <Astronaut position={[0, 1.36, 0]} scale={1.3} />
+                <Astronaut position={[0, 1, 0]} scale={3} />
 
-                <Model
-                    name="Isla"
-                    path="/obj/island.glb"
-                    position={[0, 0, 0]}
-                    scale={1} />
+                <Obj path="/obj/moon.glb" name="Moon" position={[0, -15, 0]} scale={0.8} />
+                <Obj path="/obj/earth.glb" name="Earth" position={[0, 0, -100]} scale={0.8} />
+                <Rocket  name="Rocket" position={[6, 1, 0]} scale={8} />
+                
 
                 <OrbitControls target={[0, 1, 0]} />
                 <Environment preset="sunset" />
